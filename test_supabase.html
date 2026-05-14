@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Supabase连接测试</title>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <h1>Supabase连接测试</h1>
+    <div>
+        <label>Supabase URL: </label>
+        <input id="url" type="text" value="https://hsreckexdocllbqzndur.supabase.co" size="60">
+    </div>
+    <div>
+        <label>Anon Key: </label>
+        <textarea id="key" rows="3" cols="60">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhzcmVja2V4ZG9jbGxicXpuZHVyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQzNjY5NzYsImV4cCI6MjA4OTk0Mjk3Nn0.aQp3vBhRD-1K3-P3wGVIfBSkfw6tMdQ_9bhNHPeqn8g</textarea>
+    </div>
+    <button onclick="testConnection()">测试连接</button>
+    <div id="result"></div>
+
+    <script>
+        async function testConnection() {
+            const url = document.getElementById('url').value.trim();
+            const key = document.getElementById('key').value.trim();
+            const resultDiv = document.getElementById('result');
+
+            resultDiv.innerHTML = '测试中...';
+
+            try {
+                // 测试URL格式
+                if (!url.startsWith('https://') || !url.endsWith('.supabase.co')) {
+                    throw new Error('URL格式错误，应为: https://xxx.supabase.co');
+                }
+
+                // 创建客户端
+                const supabase = window.supabase.createClient(url, key);
+
+                // 测试查询
+                const { data, error } = await supabase.from('users').select('count').limit(1);
+
+                if (error) {
+                    resultDiv.innerHTML = `<div style="color: orange;">连接成功但查询失败: ${error.message}</div>`;
+                } else {
+                    resultDiv.innerHTML = `<div style="color: green;">✅ 连接成功！数据库可访问</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div style="color: red;">❌ 连接失败: ${error.message}</div>`;
+                console.error('测试错误:', error);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "push-service-me",
+  "dependencies": {},
+  "extensions": {
+    "uni-cloud-push": {}
+  }
+}
